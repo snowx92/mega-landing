@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Surfaces — warm off-white */
+  --background: 248 246 243;      /* #f8f6f3 page */
+  --surface: 252 251 248;         /* #fcfbf8 raised solid */
+  --surface-2: 246 243 238;       /* slightly deeper */
+  --surface-translucent: 255 255 255; /* used with /72 for glass */
+
+  /* Text — warm near-black, no harsh #000 */
+  --foreground: 17 17 17;         /* #111 */
+  --foreground-muted: 107 107 107;/* #6b6b6b */
+  --foreground-subtle: 155 155 155; /* #9b9b9b */
+
+  /* Borders — soft hairlines */
+  --border: 0 0 0;                /* used at /6 (rgba 0,0,0,0.06) */
+  --border-strong: 0 0 0;         /* used at /10 */
+
+  /* Hover surface tint */
+  --hover: 0 0 0;                 /* used at /[0.035] */
+
+  /* Primary — Vondera dark purple (warm-balanced) */
+  --primary: 76 42 139;           /* #4c2a8b deep purple */
+  --primary-hover: 61 33 115;     /* #3d2173 darker */
+  --primary-active: 46 25 91;     /* #2e195b */
+  --primary-soft: 237 230 247;    /* warm-tinted purple wash */
+
+  /* Warm accents */
+  --accent-warm: 243 231 218;     /* #f3e7da */
+  --accent-peach: 246 221 210;    /* #f6ddd2 */
+  --accent-amber: 245 231 204;    /* #f5e7cc */
+
+  /* Status — desaturated, gentle */
+  --success: 81 119 78;           /* sage */
+  --success-soft: 224 232 218;
+  --danger: 168 70 55;            /* terracotta */
+  --danger-soft: 244 220 213;
+  --warning: 175 130 56;          /* honey */
+  --warning-soft: 245 231 204;
+
+  /* Focus ring — soft warm */
+  --ring: 76 42 139;
+
+  /* Radii — generous */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Shadows — soft, almost imperceptible */
+  --shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 1px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.03);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* Force light — calm aesthetic locks to light always */
+.dark {
+  --background: 248 246 243;
+  --surface: 252 251 248;
+  --surface-2: 246 243 238;
+  --foreground: 17 17 17;
+  --foreground-muted: 107 107 107;
+  --foreground-subtle: 155 155 155;
+  --border: 0 0 0;
+  --border-strong: 0 0 0;
+  --hover: 0 0 0;
+  --primary: 76 42 139;
+  --primary-hover: 61 33 115;
+  --primary-active: 46 25 91;
+  --primary-soft: 237 230 247;
+  --success: 81 119 78;
+  --success-soft: 224 232 218;
+  --danger: 168 70 55;
+  --danger-soft: 244 220 213;
+  --warning: 175 130 56;
+  --warning-soft: 245 231 204;
+  --ring: 76 42 139;
+}
+
+@theme inline {
+  --color-background: rgb(var(--background));
+  --color-surface: rgb(var(--surface));
+  --color-surface-2: rgb(var(--surface-2));
+  --color-foreground: rgb(var(--foreground));
+  --color-foreground-muted: rgb(var(--foreground-muted));
+  --color-foreground-subtle: rgb(var(--foreground-subtle));
+  --color-border: rgb(var(--border) / 0.06);
+  --color-border-strong: rgb(var(--border-strong) / 0.10);
+  --color-hover: rgb(var(--hover) / 0.035);
+  --color-primary: rgb(var(--primary));
+  --color-primary-hover: rgb(var(--primary-hover));
+  --color-primary-active: rgb(var(--primary-active));
+  --color-primary-soft: rgb(var(--primary-soft));
+  --color-accent-warm: rgb(var(--accent-warm));
+  --color-accent-peach: rgb(var(--accent-peach));
+  --color-accent-amber: rgb(var(--accent-amber));
+  --color-success: rgb(var(--success));
+  --color-success-soft: rgb(var(--success-soft));
+  --color-danger: rgb(var(--danger));
+  --color-danger-soft: rgb(var(--danger-soft));
+  --color-warning: rgb(var(--warning));
+  --color-warning-soft: rgb(var(--warning-soft));
+  --color-ring: rgb(var(--ring));
+
+  --font-sans: var(--font-inter), 'SF Pro', -apple-system, system-ui, sans-serif;
+  --font-arabic: var(--font-cairo), system-ui, sans-serif;
+
+  --animate-fade-in: fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-slide-up: slide-up 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-float: float 8s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Marquee — seamless infinite slide. Render content EXACTLY twice for a
+   perfect loop; animating to -50% lines copy 2 up where copy 1 started. */
+@keyframes marquee-rtl {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marquee-ltr {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+.marquee-track-rtl {
+  animation: marquee-rtl var(--marquee-duration, 60s) linear infinite;
+  will-change: transform;
+}
+.marquee-track-ltr {
+  animation: marquee-ltr var(--marquee-duration, 60s) linear infinite;
+  will-change: transform;
+}
+.marquee-track-rtl:hover,
+.marquee-track-ltr:hover {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track-rtl,
+  .marquee-track-ltr { animation: none; }
+}
+
+/* Hide scrollbar but keep horizontal scroll usable */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  html, body { max-width: 100vw; overflow-x: hidden; }
+  body {
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: var(--font-inter), 'SF Pro', -apple-system, system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv11';
+    letter-spacing: -0.011em;
+  }
+  [dir='rtl'] body {
+    font-family: var(--font-cairo), system-ui, sans-serif;
+    font-weight: 500;
+    font-feature-settings: 'kern', 'liga';
+    letter-spacing: -0.005em;
+  }
+  h1, h2, h3, h4 {
+    letter-spacing: -0.025em;
+  }
+  [dir='rtl'] h1,
+  [dir='rtl'] h2,
+  [dir='rtl'] h3,
+  [dir='rtl'] h4 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  button, a, [role='button'] { cursor: pointer; }
+  input, textarea, select { cursor: text; }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(0 0 0 / 0.08);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(0 0 0 / 0.14);
+  }
+}
+
+/* Utilities — glass + inset highlight */
+@layer utilities {
+  .glass {
+    background: rgb(255 255 255 / 0.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgb(0 0 0 / 0.06);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  }
+  .glass-strong {
+    background: rgb(255 255 255 / 0.84);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgb(0 0 0 / 0.06);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  }
+  .inset-highlight {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgb(var(--foreground-subtle));
+  }
+  .editorial {
+    font-feature-settings: 'ss01', 'cv11', 'kern';
+    letter-spacing: -0.03em;
+  }
+}
